@@ -1,5 +1,5 @@
 -- ============================================================
--- Adventure Chocolate Works (AWC) — Advanced SQL Queries
+-- AdventureWorks Chocolate (AWC) — Advanced SQL Queries
 -- Author: Atif Arif
 -- Tables: geo, people, products, sales
 -- Dialect: SQLite (portable to PostgreSQL / SQL Server / MySQL 8+)

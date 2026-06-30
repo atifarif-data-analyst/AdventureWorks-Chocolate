@@ -1,4 +1,4 @@
-# Database Schema — Adventure Chocolate Works (AWC)
+# Database Schema — AdventureWorks Chocolate (AWC)
 
 The dataset models a chocolate-bar distributor's sales across six countries,
 33 salespeople, and 22 products, covering **January 2021 – March 2022**.
