@@ -1,5 +1,6 @@
-# This project uses only the Python standard library for setup_database.py.
-# No third-party packages are required to build the database or run the queries.
+# Building the database and running the SQL queries needs only the Python
+# standard library (scripts/setup_database.py has no third-party imports).
 #
-# Optional, only if you want to render/extend the PDF notes yourself:
-# reportlab>=4.0
+# Regenerating the charts (scripts/make_charts.py) requires:
+matplotlib>=3.7
+numpy>=1.24

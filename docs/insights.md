@@ -17,6 +17,8 @@ AWC dataset (Jan 2021 – Mar 2022). Figures are in the dataset's currency units
 
 APAC alone drives over half of all revenue.
 
+![Revenue by region](charts/revenue_by_region.png)
+
 ## Revenue is remarkably even across countries (query I8)
 The six countries are tightly clustered between **7.01M and 7.44M** — New Zealand
 leads, USA trails, but the spread is under 6%. No single market dominates, which
@@ -44,6 +46,8 @@ Ranking shifts once cost is considered:
 
 The highest-revenue products are **not** the most profitable — a classic case
 for looking past top-line sales when deciding what to promote.
+
+![Revenue vs gross profit](charts/revenue_vs_profit.png)
 
 ## Top salespeople (query I2 / A1)
 1. Wilone O'Kielt — 1.91M

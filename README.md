@@ -83,6 +83,24 @@ Full write-up with figures: [`docs/insights.md`](docs/insights.md).
 
 ---
 
+## 📈 Visuals
+
+Charts are generated directly from the SQL query outputs via
+[`scripts/make_charts.py`](scripts/make_charts.py) — fully reproducible.
+
+| Revenue by region | Category mix |
+|---|---|
+| ![Revenue by region](docs/charts/revenue_by_region.png) | ![Category mix](docs/charts/category_mix.png) |
+
+![Monthly revenue trend](docs/charts/monthly_trend.png)
+
+![Revenue vs gross profit](docs/charts/revenue_vs_profit.png)
+
+> The last chart is the key analytical point: the highest-revenue products are
+> **not** the highest-profit ones once box cost is subtracted.
+
+---
+
 ## 🛠️ Skills demonstrated
 
 - Relational modelling and reading a star schema
@@ -113,11 +131,13 @@ awc-sql-portfolio/
 │   ├── 02_intermediate.sql
 │   └── 03_advanced.sql
 ├── scripts/
-│   └── setup_database.py
+│   ├── setup_database.py       # builds data/awc.db from the CSVs
+│   └── make_charts.py          # regenerates docs/charts/ from the database
 └── docs/
     ├── schema.md
     ├── data_dictionary.md
     ├── insights.md
+    ├── charts/                 # PNG visuals used in the README
     └── AWC_SQL_Query_Notes.pdf
 ```
 
