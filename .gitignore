@@ -1,0 +1,15 @@
+# Generated database (rebuild with scripts/setup_database.py)
+data/awc.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

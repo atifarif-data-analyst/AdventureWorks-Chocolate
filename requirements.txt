@@ -1,0 +1,5 @@
+# This project uses only the Python standard library for setup_database.py.
+# No third-party packages are required to build the database or run the queries.
+#
+# Optional, only if you want to render/extend the PDF notes yourself:
+# reportlab>=4.0
