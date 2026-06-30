@@ -1,4 +1,4 @@
-# 🍫 AdventureWorks Chocolate — SQL Data Analysis
+# 🍫 Adventure Chocolate Works — SQL Data Analysis
 
 A SQL portfolio project analyzing chocolate-bar sales across six countries, built
 to demonstrate query skills from **beginner to advanced** level on a realistic
@@ -21,7 +21,7 @@ star-schema dataset.
 **27 fully runnable queries**, every one validated against the data.
 
 📄 A formatted PDF of all queries with sample results is in
-[`docs/AWC_SQL_Query_Notes.pdf`](docs/AWC_SQL_Query_Notes.pdf).
+[`docs/Adventure_Chocolate_Works_SQL_Query_Notes.pdf`](docs/Adventure_Chocolate_Works_SQL_Query_Notes.pdf).
 
 ---
 
@@ -48,8 +48,8 @@ Clone the repo and build the local SQLite database from the CSVs (no
 dependencies beyond Python's standard library):
 
 ```bash
-git clone https://github.com/<your-username>/awc-sql-portfolio.git
-cd awc-sql-portfolio
+git clone https://github.com/<your-username>/adventure-chocolate-works.git
+cd adventure-chocolate-works
 python scripts/setup_database.py
 ```
 
@@ -115,7 +115,7 @@ Charts are generated directly from the SQL query outputs via
 ## 📁 Repository structure
 
 ```
-awc-sql-portfolio/
+adventure-chocolate-works/
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
@@ -138,7 +138,7 @@ awc-sql-portfolio/
     ├── data_dictionary.md
     ├── insights.md
     ├── charts/                 # PNG visuals used in the README
-    └── AWC_SQL_Query_Notes.pdf
+    └── Adventure_Chocolate_Works_SQL_Query_Notes.pdf
 ```
 
 ---

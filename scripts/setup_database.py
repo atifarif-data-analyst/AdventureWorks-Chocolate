@@ -1,7 +1,7 @@
 """
 setup_database.py
 -----------------
-Builds a local SQLite database (awc.db) from the four AWC CSV files
+Builds a local SQLite database (awc.db) from the four Adventure Chocolate Works CSV files
 so the queries in /queries can be run end-to-end.
 
 Usage:

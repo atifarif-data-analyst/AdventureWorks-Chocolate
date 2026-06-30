@@ -1,7 +1,7 @@
 # Key Insights
 
 These findings come directly from running the queries in `/queries` against the
-AWC dataset (Jan 2021 – Mar 2022). Figures are in the dataset's currency units.
+Adventure Chocolate Works (AWC) dataset (Jan 2021 – Mar 2022). Figures are in the dataset's currency units.
 
 ## Headline numbers
 - **Total revenue:** ~43.56M across **7,617** transactions
