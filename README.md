@@ -15,10 +15,11 @@ star-schema dataset.
 | Level | File | Covers |
 |-------|------|--------|
 | Beginner | [`queries/01_beginner.sql`](queries/01_beginner.sql) | `SELECT`, `WHERE`, `ORDER BY`, `DISTINCT`, `LIKE`, `COUNT`, `MIN`/`MAX`, single joins |
-| Intermediate | [`queries/02_intermediate.sql`](queries/02_intermediate.sql) | multi-table joins, `GROUP BY`, `HAVING`, subqueries, % of total, profit calc, `NOT IN` |
+| Intermediate | [`queries/02_intermediate.sql`](queries/02_intermediate.sql) | multi-table joins, `GROUP BY`, `HAVING`, subqueries, % of total, margin %, profit calc, data-quality checks |
 | Advanced | [`queries/03_advanced.sql`](queries/03_advanced.sql) | window functions (`RANK`, `ROW_NUMBER`, `NTILE`, `LAG`, `AVG OVER`), CTEs, running totals, MoM growth, pivot via conditional aggregation |
 
-**27 fully runnable queries**, every one validated against the data.
+**31 fully runnable queries**, every one validated against the data — and each
+tied to a business question, not just a syntax demo.
 
 📄 A formatted PDF of all queries with sample results is in
 [`docs/AdventureWorks_Chocolate_SQL_Query_Notes.pdf`](docs/AdventureWorks_Chocolate_SQL_Query_Notes.pdf).
@@ -72,14 +73,17 @@ queries interactively.
 
 ## 📊 Selected findings
 
-- **APAC drives ~51%** of revenue; the Americas ~33%, Europe ~16%.
-- Revenue is **strikingly even across all six countries** (7.0M–7.4M each) — a
-  resilient, well-distributed book of business.
-- **Bars** are the largest category (~half of revenue), ahead of Bites and Other.
-- The **highest-revenue products are not the most profitable** once box cost is
-  factored in — margin analysis reorders the leaderboard.
+- Blended gross margin is **77.8%**, but products range from **27.7% to 98.4%** —
+  profitability, not revenue, is where the decisions are.
+- **Almond Choco & Orange Choco** are high-revenue but low-margin; closing Almond
+  Choco's margin gap alone is worth **~1.2M in gross profit**.
+- **APAC drives 51%** of revenue, yet the six countries sit within **6%** of each
+  other — regional concentration, national resilience.
+- The **top salesperson out-sells the bottom by just 1.21×** — performance is a
+  system strength, not a star-dependency risk.
 
-Full write-up with figures: [`docs/insights.md`](docs/insights.md).
+See the full reasoning in **[Business questions answered](#-business-questions-answered)**
+below and the write-up in [`docs/insights.md`](docs/insights.md).
 
 ---
 
@@ -99,7 +103,64 @@ Charts are generated directly from the SQL query outputs via
 > The last chart is the key analytical point: the highest-revenue products are
 > **not** the highest-profit ones once box cost is subtracted.
 
+![Gross margin by product](docs/charts/margin_by_product.png)
+
+> Sorting by **margin** instead of revenue exposes the real problem children —
+> Orange Choco and Almond Choco sell well but earn far below the 78% portfolio
+> average (shown by the dashed line).
+
 ---
+
+## 💼 Business questions answered
+
+This project isn't a syntax showcase — each query exists to answer a question a
+sales or category manager would actually ask. Figures below are computed by the
+queries in [`/queries`](queries); the reasoning is written up in
+[`docs/insights.md`](docs/insights.md).
+
+### Q1 — "Our revenue looks healthy. Are we actually making money on our top sellers?"
+Not evenly. Blended gross margin is **77.8%**, but it swings from **27.7%
+(Orange Choco)** to **98.4% (White Choc)**. Two high-revenue products —
+**Almond Choco (38.1%)** and **Orange Choco (27.7%)** — sit near the bottom on
+margin. Almond Choco is the 3rd-highest seller yet the 2nd-*worst* on margin.
+> **Recommendation:** Re-examine sourcing or pricing on Almond Choco and Orange
+> Choco before spending another rupee promoting them. Closing Almond Choco's
+> margin gap to the portfolio average alone would add **~1.2M in gross profit**
+> on the same revenue.
+
+### Q2 — "If we shift promotion budget, where's the fastest profit win?"
+Caramel Stuffed Bars (**96.4%** margin) and White Choc (**98.4%**) earn roughly
+**2.5× the profit per revenue dollar** of Almond Choco. Because unit revenues
+across products are tightly clustered (~2.0M each), the lever is *mix*, not
+volume.
+> **Recommendation:** Redirecting just **10% of Almond Choco's revenue** toward a
+> Caramel-margin product converts to **~120K additional gross profit** with no
+> increase in total sales — a pure margin-mix gain.
+
+### Q3 — "Which markets carry us, and how exposed are we?"
+**APAC = 51%** of revenue, Americas 33%, Europe 16% — but at the country level
+the six markets are **within 6% of each other (7.0M–7.4M)**. Concentration is
+regional, not national.
+> **Recommendation:** The even country split is a *resilience asset* — no single
+> market failure sinks the year. Growth investment should target Europe (the
+> clear laggard region) rather than defending already-saturated APAC.
+
+### Q4 — "Are we relying on a few star sellers?"
+No. Across the active salesforce, the **top performer out-sells the bottom by
+only 1.21×** — an unusually flat distribution that points to consistent process
+over individual heroics.
+> **Recommendation:** Performance is a *system* strength, not a person-dependency
+> risk. Coaching should aim to lift the whole band, since there's no long tail of
+> underperformers to rescue.
+
+### Q5 (data quality) — "Can we trust the salesperson roster?"
+**8 of 33 salespeople have no sales at all**, and **5 records have a blank team**.
+Surfacing this is part of the analysis.
+> **Recommendation:** Reconcile the roster before using headcount-based metrics;
+> the inactive 8 and the unteamed 5 will distort any per-rep or per-team KPI.
+
+---
+
 
 ## 🛠️ Skills demonstrated
 

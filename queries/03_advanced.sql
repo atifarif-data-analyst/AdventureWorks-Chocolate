@@ -95,3 +95,23 @@ SELECT Salesperson, BestMonth, ROUND(Revenue,2) AS Revenue FROM (
   FROM sales s JOIN people p ON s.SPID=p.SPID
   GROUP BY p.SPID, p.Salesperson, BestMonth
 ) WHERE rn=1 ORDER BY Revenue DESC;
+
+-- A11. Margin-mix opportunity: rank products by margin and flag below-average
+--      lines (Q1/Q2 — where to rebalance promotion for profit)
+WITH prod AS (
+  SELECT pr.Product,
+         SUM(s.Amount) AS Revenue,
+         SUM(s.Amount) - SUM(s.Boxes*pr.Cost_per_box) AS Profit,
+         100.0*(SUM(s.Amount) - SUM(s.Boxes*pr.Cost_per_box))/SUM(s.Amount) AS MarginPct
+  FROM sales s JOIN products pr ON s.PID=pr.PID
+  GROUP BY pr.PID, pr.Product
+)
+SELECT Product,
+       ROUND(Revenue) AS Revenue,
+       ROUND(Profit)  AS Profit,
+       ROUND(MarginPct,1) AS MarginPct,
+       ROUND(AVG(MarginPct) OVER (),1) AS PortfolioAvgMargin,
+       CASE WHEN MarginPct < AVG(MarginPct) OVER () THEN 'BELOW - review' ELSE 'above' END AS Flag,
+       RANK() OVER (ORDER BY MarginPct DESC) AS MarginRank
+FROM prod
+ORDER BY MarginPct ASC;

@@ -119,6 +119,8 @@ fig.tight_layout()
 fig.savefig(os.path.join(OUT, "monthly_trend.png"), dpi=150)
 plt.close(fig)
 
+import numpy as np
+
 # 4. Top 10 products: revenue vs gross profit (grouped bars) -----------------
 rows = q("""SELECT pr.Product, SUM(s.Amount) AS rev,
                    SUM(s.Amount) - SUM(s.Boxes*pr.Cost_per_box) AS profit
@@ -127,7 +129,6 @@ rows = q("""SELECT pr.Product, SUM(s.Amount) AS rev,
 prods = [r[0] for r in rows]
 rev = [r[1] for r in rows]
 profit = [r[2] for r in rows]
-import numpy as np
 y = np.arange(len(prods))
 fig, ax = plt.subplots(figsize=(9, 5.5))
 h = 0.4
@@ -143,7 +144,31 @@ fig.tight_layout()
 fig.savefig(os.path.join(OUT, "revenue_vs_profit.png"), dpi=150)
 plt.close(fig)
 
+# 5. Profit margin % by product (highlights the margin spread) ---------------
+rows = q("""SELECT pr.Product,
+                   100.0*(SUM(s.Amount)-SUM(s.Boxes*pr.Cost_per_box))/SUM(s.Amount) AS margin
+            FROM sales s JOIN products pr ON s.PID=pr.PID
+            GROUP BY pr.PID, pr.Product ORDER BY margin DESC""")
+names = [r[0] for r in rows]
+margins = [r[1] for r in rows]
+avg = sum(margins) / len(margins)
+# color: green above portfolio avg, caramel below
+cols = ["#3d6b4f" if m >= avg else "#c46b3f" for m in margins]
+fig, ax = plt.subplots(figsize=(9, 8))
+yy = np.arange(len(names))
+ax.barh(yy, margins, color=cols, height=0.7)
+ax.set_yticks(yy)
+ax.set_yticklabels(names, fontsize=9)
+ax.invert_yaxis()
+ax.axvline(avg, color=COCOA, linestyle="--", linewidth=1.3)
+ax.text(avg, len(names)-0.3, f" portfolio avg {avg:.0f}%", color=COCOA,
+        fontsize=9, fontweight="bold", va="bottom")
+ax.set_xlim(0, 100)
+ax.set_xlabel("Gross margin %")
+style_ax(ax, "Gross Margin by Product (green = above average, orange = below)")
+fig.tight_layout()
+fig.savefig(os.path.join(OUT, "margin_by_product.png"), dpi=150)
+plt.close(fig)
+
 con.close()
 print("Charts written to", OUT)
-for f in sorted(os.listdir(OUT)):
-    print("  -", f)

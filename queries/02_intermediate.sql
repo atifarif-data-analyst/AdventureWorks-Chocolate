@@ -60,4 +60,24 @@ WHERE p.SPID NOT IN (
   SELECT DISTINCT s.SPID FROM sales s JOIN products pr ON s.PID=pr.PID WHERE pr.Category='Bars'
 ) ORDER BY p.Salesperson;
 
--- ========== ADVANCED ==========
+-- I10. Gross margin % by product (Q1: which sellers actually make money)
+SELECT pr.Product,
+       ROUND(SUM(s.Amount),2) AS Revenue,
+       ROUND(100.0*(SUM(s.Amount) - SUM(s.Boxes*pr.Cost_per_box))/SUM(s.Amount),1) AS MarginPct
+FROM sales s JOIN products pr ON s.PID=pr.PID
+GROUP BY pr.PID, pr.Product
+ORDER BY MarginPct ASC;
+
+-- I11. Data quality: salespeople on the roster with zero sales
+SELECT p.Salesperson, p.SPID, p.Team
+FROM people p
+LEFT JOIN sales s ON p.SPID = s.SPID
+WHERE s.SPID IS NULL
+ORDER BY p.SPID;
+
+-- I12. Data quality: records with a missing team
+SELECT Salesperson, SPID, Location
+FROM people
+WHERE Team IS NULL OR TRIM(Team) = ''
+ORDER BY SPID;
+
